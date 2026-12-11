@@ -1,5 +1,5 @@
-const assert = require("node:assert/strict");
-const { validateIdentifier } = require("./validator.js");
+import assert from "node:assert/strict";
+import { validateIdentifier } from "./validator.js";
 
 function assertError(input, expectedFragment) {
   const result = validateIdentifier(input);

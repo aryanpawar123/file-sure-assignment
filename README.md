@@ -1,28 +1,32 @@
 # FileSure CIN & LLPIN Checker
 
-A static, client-side format checker for Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). It has no framework, build step, backend, or external runtime dependency.
+A React app for checking and decoding the format of Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). Validation runs in the browser; pasted identifiers are not uploaded or persisted.
 
 ## Run locally
 
-1. Open `index.html` in a modern browser, or serve this folder from a local static server.
-2. Paste one CIN or LLPIN per line and select **Check identifiers**. You can also press `Ctrl+Enter` (`Command+Enter` on macOS) while the input is focused.
-3. Run the pure-validator unit tests with Node.js:
+1. Install Node.js 18 or newer.
+2. Install dependencies:
 
    ```sh
-   node validator.test.js
+   npm install
    ```
 
-The scripts are plain JavaScript. No package installation is needed.
+3. Start the development server:
 
-## Deploy
+   ```sh
+   npm run dev
+   ```
 
-Publish the contents of this folder as the site root; no build command or output directory is required.
+   Open the local URL printed by Vite.
 
-- **Netlify:** Create a new site from the repository or drag this folder into Netlify Drop. Leave the build command empty and use `.` as the publish directory if prompted.
-- **GitHub Pages:** Push these files to a repository, then select the branch and `/ (root)` under **Settings → Pages**.
-- **Vercel:** Import the repository and choose **Other** as the framework preset. Leave the build command empty and set the output directory to `.`.
+To create and serve a production build:
 
-All three providers serve `index.html` and the adjacent CSS/JavaScript files directly.
+```sh
+npm run build
+npm run preview
+```
+
+Run the validator unit tests with `npm test`.
 
 ## What it checks
 
@@ -36,8 +40,7 @@ The tool checks format and decodes structure. It **does not** confirm that a com
 
 ## Known limitations
 
-- Identifier processing runs in the browser. The tool does not upload or persist the pasted identifiers; clipboard copying and CSV download are initiated only by user actions.
-- State/UT names are based on the code list supplied for this tool and must be verified against MCA. Telangana's historical coding can vary: AP may appear for Telangana registrations before 2014, and TS may also appear. Treat the mapping as a format aid, not an official reference.
+- Identifier processing runs in the browser. Clipboard copying and CSV download happen only after the user requests them.
+- State/UT names are based on the code list supplied for this tool and must be verified against MCA. Telangana's historical coding can vary; treat the mapping as a format aid, not an official reference.
 - NIC codes are shown as their five-digit code only; no NIC division names are guessed.
-- No live MCA lookup, existence check, incorporation-data verification, or company-name resolution is performed.
-- Each check is capped at 5,000 non-blank input lines. Results beyond the cap are left unchecked. Very long identifiers are shown in truncated form in the results, with their full length indicated.
+- Each check is capped at 5,000 non-blank input lines. Additional lines are reported as unchecked.

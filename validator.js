@@ -1,12 +1,3 @@
-(function (root, factory) {
-  const api = factory();
-
-  if (typeof module === "object" && module.exports) {
-    module.exports = api;
-  } else {
-    root.CinValidator = api;
-  }
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const CURRENT_YEAR = new Date().getFullYear();
   const COMPANY_TYPES = {
     PLC: "Public Limited Company",
@@ -216,10 +207,9 @@
     };
   }
 
-  return {
-    validateIdentifier: validateIdentifier,
-    normalizeIdentifier: normalizeIdentifier,
-    companyTypes: COMPANY_TYPES,
-    states: STATES
-  };
-});
+export {
+  validateIdentifier,
+  normalizeIdentifier,
+  COMPANY_TYPES as companyTypes,
+  STATES as states
+};
