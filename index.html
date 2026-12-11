@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="Check the format and decode the structure of Indian CIN and LLPIN identifiers. Your entries stay in your browser.">
+  <meta property="og:title" content="CIN &amp; LLPIN Checker | FileSure">
+  <meta property="og:description" content="Check CIN and LLPIN formats and decode their structure. Private, client-side checks by FileSure.">
+  <meta property="og:type" content="website">
+  <title>CIN &amp; LLPIN Checker | FileSure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234b48d6'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="validator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to checker</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="https://filesure.in" aria-label="FileSure home">
+        <span class="wordmark-mark" aria-hidden="true">F</span>
+        <span>FileSure</span>
+      </a>
+      <a class="header-link" href="https://filesure.in">Explore company records <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">IDENTIFIER TOOLS</p>
+      <h1 id="page-title">CIN &amp; LLPIN Checker</h1>
+      <p class="intro-copy">Check identifier formats and understand what each part means.</p>
+      <p class="honesty-note"><span class="note-icon" aria-hidden="true">i</span> This checks format and decodes the structure. It does not confirm that the company exists on the MCA register.</p>
+    </section>
+
+    <section class="checker-panel" aria-labelledby="input-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="input-heading">Enter identifiers</h2>
+          <p>One CIN or LLPIN per line. Blank lines are ignored.</p>
+        </div>
+        <span class="private-badge"><span aria-hidden="true">●</span> Private by design</span>
+      </div>
+      <label class="visually-hidden" for="identifier-input">CIN or LLPIN identifiers, one per line</label>
+      <textarea id="identifier-input" spellcheck="false" autocapitalize="characters" placeholder="Paste identifiers here, one per line&#10;Example: L17110MH1973PLC019786"></textarea>
+      <div class="input-meta">
+        <span id="line-count">0 non-blank lines</span>
+        <span>Up to 5,000 identifiers per check</span>
+      </div>
+      <div class="input-actions">
+        <div class="primary-actions">
+          <button class="button button-primary" id="check-button" type="button">Check identifiers</button>
+          <button class="button button-secondary" id="example-button" type="button">Try an example</button>
+        </div>
+        <button class="button button-quiet" id="clear-button" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="empty-state" id="empty-state" aria-labelledby="empty-heading">
+      <div class="empty-copy">
+        <h2 id="empty-heading">A quick structure check, before the paperwork</h2>
+        <p>Paste identifiers above to see a clear breakdown of their format. Nothing is sent to a server.</p>
+      </div>
+      <div class="format-guide" aria-label="CIN format: listing status, NIC industry code, state, incorporation year, company type, registration number">
+        <div class="guide-id" aria-hidden="true">
+          <span class="segment segment-list">L</span>
+          <span class="segment segment-nic">17110</span>
+          <span class="segment segment-state">MH</span>
+          <span class="segment segment-year">1973</span>
+          <span class="segment segment-company">PLC</span>
+          <span class="segment segment-registration">019786</span>
+        </div>
+        <div class="guide-labels">
+          <span>Listing</span><span>NIC code</span><span>State</span><span>Year</span><span>Company type</span><span>Reg. no.</span>
+        </div>
+      </div>
+      <p class="format-example">CIN example: <code>L17110MH1973PLC019786</code> <span>·</span> LLPIN: <code>AAA-1234</code></p>
+    </section>
+
+    <section class="results-section" id="results-section" hidden aria-labelledby="results-heading">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-heading">Check results</h2>
+          <p id="results-message" class="results-message" aria-live="polite"></p>
+        </div>
+        <div class="export-actions">
+          <button class="button button-secondary" id="copy-all-button" type="button">Copy all</button>
+          <button class="button button-secondary" id="download-button" type="button">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="summary-strip" aria-label="Result summary">
+        <div class="summary-counts">
+          <span><strong id="total-count">0</strong> total</span>
+          <span class="count-valid"><strong id="valid-count">0</strong> valid</span>
+          <span class="count-invalid"><strong id="invalid-count">0</strong> invalid</span>
+          <span class="count-warning"><strong id="warning-count">0</strong> with checks</span>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter results">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All <span id="all-filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="valid" aria-pressed="false">Valid <span id="valid-filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="invalid" aria-pressed="false">Invalid <span id="invalid-filter-count">0</span></button>
+        </div>
+      </div>
+
+      <p class="limit-message" id="limit-message" hidden></p>
+      <div class="render-progress" id="render-progress" hidden>
+        <span class="progress-track"><span id="progress-bar"></span></span>
+        <span id="progress-label">Preparing results…</span>
+      </div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <caption class="visually-hidden">CIN and LLPIN format check results</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Identifier</th>
+              <th scope="col">Status</th>
+              <th scope="col">Type</th>
+              <th scope="col">Listed / unlisted</th>
+              <th scope="col">State</th>
+              <th scope="col">Year</th>
+              <th scope="col">Company type</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p class="no-filter-results" id="no-filter-results" hidden>No results match this filter.</p>
+      <p class="records-cta">Need the official record? <a href="https://filesure.in">Find company records on FileSure <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <footer class="site-footer">
+      <p><span class="footer-lock" aria-hidden="true">◆</span> Your identifiers are processed only in this browser. They are never uploaded or stored by this tool.</p>
+      <p>Format checks are informational and are not an MCA verification.</p>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
